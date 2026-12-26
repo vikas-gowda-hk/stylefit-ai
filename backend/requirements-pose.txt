@@ -1,0 +1,2 @@
+# Optional: enables the MediaPipe pose check described in docs/ai-integration.md
+mediapipe==1.5.0

@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Design tokens. The palette comes from natural fabric dyes: indigo, turmeric and madder.
+  Turmeric has one meaning across the product: it marks virtual try-on.
+*/
+:root {
+  --paper: #ffffff;
+  --surface: #f4f6fa;
+  --tile: #e6e9ef;
+  --line: #d3d9e4;
+  --field: #8089a6;
+  --ink: #161d3d;
+  --muted: #56607f;
+  --primary: #22305f;
+  --primary-hover: #31427c;
+  --on-primary: #ffffff;
+  --danger: #a81f36;
+  --success: #1d6a4c;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #10152b;
+  --surface: #182040;
+  --tile: #dce1eb;
+  --line: #2d3761;
+  --field: #6e7ba8;
+  --ink: #eef1fa;
+  --muted: #a7b1d1;
+  --primary: #dfe5f7;
+  --primary-hover: #ffffff;
+  --on-primary: #161d3d;
+  --danger: #ff8f9f;
+  --success: #74d3a8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-tile: var(--tile);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-try: #f5b82e;
+  --color-try-hover: #ffca52;
+  --color-on-try: #161d3d;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-paper);
+  }
+  ::selection {
+    background: #f5b82e;
+    color: #161d3d;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[84rem] px-4 sm:px-6 lg:px-10;
+  }
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-sm bg-tile dark:bg-surface;
+  }
+  /* The hero's two lines are cut to the same measure using the width axis, not the size. */
+  .cut-wide {
+    font-stretch: 125%;
+  }
+  .cut-narrow {
+    font-stretch: 75%;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes dress {
+  from {
+    opacity: 0;
+    transform: translateY(5%) scale(0.97);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

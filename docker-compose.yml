@@ -1,0 +1,71 @@
+# Everything needed for local development and demos:
+#   docker compose up --build     then open http://localhost:8080
+# Emails sent by the app appear at http://localhost:8025
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stylefit
+      POSTGRES_PASSWORD: stylefit
+      POSTGRES_DB: stylefit
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stylefit"]
+      interval: 3s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit:v1.29
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  api: &api
+    build: ./backend
+    image: stylefit-api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://stylefit:stylefit@db:5432/stylefit
+      FRONTEND_URL: http://localhost:8080
+      TRUSTED_PROXY_HOPS: "1"
+      EMAIL_BACKEND: smtp
+      SMTP_HOST: mail
+      SMTP_PORT: "1025"
+      SMTP_USERNAME: ""
+      SMTP_STARTTLS: "false"
+    volumes:
+      - api-files:/srv/var
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Loads the sample catalogue once the API has migrated the database, then exits.
+  seed:
+    <<: *api
+    command: ["python", "-m", "app.cli", "seed"]
+    ports: []
+    restart: "no"
+    healthcheck:
+      disable: true
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    image: stylefit-web
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  api-files:

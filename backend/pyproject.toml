@@ -1,0 +1,20 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+ignore = ["E501", "RUF012", "S101", "S105", "S106", "B008", "RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E702", "S", "RUF", "B", "UP", "I", "SIM", "E402"]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/cli.py"]

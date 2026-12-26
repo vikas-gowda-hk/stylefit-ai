@@ -1,0 +1,5 @@
+# PyTorch comes from the base image in the Dockerfile. FASHN VTON is pinned to a reviewed commit.
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+fashn-vton @ git+https://github.com/fashn-AI/fashn-vton-1.5.git@194a30deb69ebf9acc445a13a8695a0d85aa16ea
